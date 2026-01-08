@@ -86,5 +86,57 @@ let mapVetements = new Map([
 ]);
 
 
+// J'utilise des Getters et Setters pour manipuler la map
+// Getteur (anglais) signifie accesseurs. Il nous permet d'acceder à la map.
+// Pour accéder à la map j'utilise la méthode get ().
+console.log("Il y a ",mapVetements.get("t-shirt"), "t-shirt");
+
+console.log(mapVetements.get("salouva"));
 
 
+// Setter (anglais) signifie modifieur.
+//Il permet de modifier le couple dans la map ou d'ajouter un nouveau couple
+// Pour modifier j'utilise la méthode set().
+mapVetements.set("pantalon",150);
+
+console.log("### mapVetements modifié : ", mapVetements);
+
+console.log("### mapVetement Taille (size)", mapVetements.size );
+
+
+let text = "";
+mapVetements.forEach (function(value, key) {
+  text += key + ' = ' + value + "\n"
+});
+
+console.log(text);
+
+let has = mapVetements.has("salouva");
+
+console.log(has);
+
+let has2 = mapVetements.has("mataba");
+
+console.log(has2);
+
+
+let coupleMap = mapVetements.entries();
+console.log(coupleMap);
+
+for(let couple of coupleMap) {
+    console.log(couple);
+}
+
+for(let c of mapVetements.entries()){
+    console.log(c);
+}
+
+// La méthode value () récupère uniquement les valeurs de la map.
+let valeurs = mapVetements.values();
+console.log("valeurs Maps: ", valeurs);
+
+// 1. la boucle for () récupère chaque valeur individuellement
+console.log("deuxieme façon de récupérer  les valeur de la map");
+for(let valeur of mapVetements.values()){
+    console.log(valeur);
+}
